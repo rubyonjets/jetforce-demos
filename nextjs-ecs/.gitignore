@@ -1,0 +1,4 @@
+.jetcrew/
+.next/
+node_modules/
+/jetcrew/dev.yml

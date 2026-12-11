@@ -1,0 +1,42 @@
+# Next.js on ECS with Jetcrew
+
+Deploy this Next.js App Router demo to Amazon ECS on Fargate. The app serves
+a rendered page, a JSON health endpoint, and a static file. Jetcrew builds
+the image with Buildpacks. [ECS quickstart](https://dev.jetcrew.run/docs/ecs)
+
+## Deploy to ECS
+
+Install Jetcrew, start Docker, and choose a development AWS profile and region.
+From this directory, copy the example network configuration.
+
+    cp jetcrew/dev.yml.example jetcrew/dev.yml
+
+Edit `jetcrew/dev.yml` to select an existing VPC and public subnets in at
+least two Availability Zones. Replace the sample names with your AWS `Name`
+tags. To use HTTPS, set `web.domain` to a hostname in an existing public
+Route 53 hosted zone in the same AWS account.
+
+    export AWS_PROFILE=dev
+    export AWS_REGION=us-west-2
+    jetcrew info
+    jetcrew deploy
+
+Open the URL Jetcrew prints. The environment defaults to `dev` and uses
+the stack name `nextjs-ecs-dev`. Change the heading in `app/page.js` and run
+`jetcrew deploy` again to see the change at the same URL. When you're done,
+run `jetcrew delete` with the same profile, region, and environment.
+
+## Run from source
+
+    npm ci
+    npm run dev
+
+Open `http://localhost:3000/`.
+
+## What you get
+
+| Path | Response |
+| --- | --- |
+| `/` | A Next.js page rendered on every request |
+| `/api/health` | JSON health response for the load balancer |
+| `/jetcrew.txt` | A static text file |
