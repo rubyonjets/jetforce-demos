@@ -5,7 +5,7 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Hello from Next.js on ECS with Jetcrew!</h1>
+      <h1>Hello from Next.js on ECS with Jetforce!</h1>
       <p>Server rendered at <time dateTime={renderedAt}>{renderedAt}</time>.</p>
     </main>
   );

@@ -1,0 +1,1 @@
+Static asset from the Next.js Jetforce demo.

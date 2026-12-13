@@ -1,1 +1,0 @@
-Static asset from the Next.js Jetcrew demo.

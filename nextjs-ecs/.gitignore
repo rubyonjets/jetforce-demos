@@ -1,4 +1,4 @@
-.jetcrew/
+.jetforce/
 .next/
 node_modules/
-/jetcrew/dev.yml
+/jetforce/dev.yml
