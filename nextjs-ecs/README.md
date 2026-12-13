@@ -13,7 +13,7 @@ From this directory, copy the example network configuration.
 
 Edit `jetcrew/dev.yml` to select an existing VPC and public subnets in at
 least two Availability Zones. Replace the sample names with your AWS `Name`
-tags. To use HTTPS, set `web.domain` to a hostname in an existing public
+tags. To use HTTPS, set `services.web.domain` to a hostname in an existing public
 Route 53 hosted zone in the same AWS account.
 
     export AWS_PROFILE=dev

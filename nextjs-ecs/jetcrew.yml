@@ -1,3 +1,4 @@
 name: nextjs-ecs
-web:
-  health_path: /api/health
+services:
+  web:
+    health_path: /api/health
