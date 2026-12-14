@@ -1,0 +1,6 @@
+.env
+.env.*
+.jetforce/
+jetforce/env/
+vendor/
+bootstrap/cache/

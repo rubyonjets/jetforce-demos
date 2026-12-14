@@ -1,0 +1,3 @@
+name: aspnet-core-demo
+build:
+  method: dockerfile

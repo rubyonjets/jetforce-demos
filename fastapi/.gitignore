@@ -1,0 +1,4 @@
+/.jetforce/
+/.venv/
+__pycache__/
+/jetforce/env/

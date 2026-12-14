@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Next.js on Jetway",
+  title: "Next.js on Jetforce",
 };
 
 export default function RootLayout({ children }) {

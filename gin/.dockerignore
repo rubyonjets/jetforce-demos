@@ -1,0 +1,4 @@
+.env
+.env.*
+.jetforce/
+jetforce/env/

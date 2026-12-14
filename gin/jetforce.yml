@@ -1,0 +1,3 @@
+name: gin-demo
+build:
+  method: dockerfile

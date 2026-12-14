@@ -1,0 +1,3 @@
+name: spring-boot-demo
+build:
+  method: dockerfile

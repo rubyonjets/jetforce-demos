@@ -1,5 +1,10 @@
 # Next.js on ECS with Jetforce
 
+<a href="https://jetforce.run/">
+  <img src="https://jetforce.run/brand/deploy-with-jetforce.png"
+       alt="Deploy with Jetforce" width="164" height="48">
+</a>
+
 Deploy this Next.js App Router demo to Amazon ECS on Fargate. The app serves
 a rendered page, a JSON health endpoint, and a static file. Jetforce builds
 the image with Buildpacks. [ECS quickstart](https://dev.jetforce.run/docs/ecs)
@@ -7,7 +12,8 @@ the image with Buildpacks. [ECS quickstart](https://dev.jetforce.run/docs/ecs)
 ## Deploy to ECS
 
 Install Jetforce, start Docker, and choose a development AWS profile and region.
-From this directory, copy the example network configuration.
+The default VPC works out of the box. To use an existing custom network,
+copy the example configuration from this directory.
 
     cp jetforce/dev.yml.example jetforce/dev.yml
 
@@ -40,3 +46,5 @@ Open `http://localhost:3000/`.
 | `/` | A Next.js page rendered on every request |
 | `/api/health` | JSON health response for the load balancer |
 | `/jetforce.txt` | A static text file |
+
+[Deploy walkthrough](https://jetforce.run/deploy/nextjs)
