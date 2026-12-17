@@ -19,6 +19,19 @@ additive migration and checks the first result after restarting. It uses
 a disposable copy of the app, a private PostgreSQL socket and temporary
 credentials. The check removes its container and files when it finishes.
 
+To exercise the release images too, install the Buildpacks `pack` CLI and
+cache these images for your machine's architecture.
+
+    docker pull heroku/builder:24
+    docker pull heroku/heroku:24
+    docker pull caddy:latest
+    ruby test/preview.rb --pack
+
+This builds twice, runs Puma and Solid Queue in separate containers from
+each image and checks their logs. Caddy terminates HTTPS on loopback.
+The migration hook still runs on your machine. The check removes its
+release images and build caches, leaving the downloaded images in place.
+
 ## Prepare a development environment
 
 Select an AWS development profile and region. Create an empty, dedicated
