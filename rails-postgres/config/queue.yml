@@ -1,0 +1,12 @@
+default: &default
+  workers:
+    - queues: default
+      threads: 2
+      processes: 1
+      polling_interval: 0.2
+
+production:
+  <<: *default
+
+development:
+  <<: *default

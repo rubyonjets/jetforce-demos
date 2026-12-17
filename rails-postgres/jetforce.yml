@@ -1,0 +1,6 @@
+name: rails-postgres
+services:
+  web:
+    health_path: /up
+  worker:
+    command: [bin/jobs, start]

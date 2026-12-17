@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+# The hook runs on the deploying machine, where the database must be reachable.
+[ "${RUN_MIGRATIONS:-}" = 1 ] || exit 0
+: "${MIGRATION_DATABASE_URL:?Choose the demo database for this release}"
+export DATABASE_URL="$MIGRATION_DATABASE_URL" RAILS_ENV=production
+SECRET_KEY_BASE_DUMMY=1 exec bin/rails db:migrate

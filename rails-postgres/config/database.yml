@@ -1,0 +1,15 @@
+default: &default
+  adapter: postgresql
+  connect_timeout: 5
+  pool: 8
+
+development:
+  <<: *default
+  database: jetforce_demo_development
+
+test:
+  <<: *default
+  database: jetforce_demo_test
+
+production:
+  <<: *default

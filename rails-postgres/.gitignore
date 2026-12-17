@@ -1,0 +1,7 @@
+/.bundle/
+/.env*
+/.jetforce/
+/jetforce/env/*.env
+/log/
+/tmp/
+/vendor/bundle/

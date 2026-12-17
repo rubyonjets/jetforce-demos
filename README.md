@@ -7,7 +7,7 @@
 
 Run these web apps on Amazon ECS with AWS Fargate. Start Docker, configure
 your AWS profile and region, and [install Jetforce](https://jetforce.run/docs#install).
-Open a demo directory and run `jetforce deploy`.
+Open a demo directory and follow its README before running `jetforce deploy`.
 
 | Framework | Demo |
 | --- | --- |
@@ -15,6 +15,7 @@ Open a demo directory and run `jetforce deploy`.
 | FastAPI | [fastapi](fastapi/) |
 | Sinatra | [sinatra](sinatra/) |
 | Rails | [rails](rails/) |
+| Rails, PostgreSQL and a worker | [rails-postgres](rails-postgres/) |
 | Django | [django](django/) |
 | Laravel | [laravel](laravel/) |
 | Express | [express](express/) |
