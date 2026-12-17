@@ -41,7 +41,9 @@ that database. Use your provider's TLS verification settings.
 
 Set `services.web.domain` in jetforce/dev.yml to a development hostname
 in a public Route 53 zone in the same AWS account. Replace the sample
-hostname before deploying.
+hostname before deploying. If you have an issued ACM certificate for this
+host in the load balancer’s region, you can reuse it by setting
+`services.web.load_balancer.certificate_arn`.
 
 ```yaml
 services:
@@ -69,6 +71,21 @@ Keep secret files outside the build directory.
 | `DEMO_TOKEN` | Random bearer token for creating and reading runs |
 | `SECRET_KEY_BASE` | Rails secret shared by the two processes |
 
+### Connect to a private database
+
+The web service and the worker connect to PostgreSQL from different
+security groups. Allow both groups to reach the database port. If you
+use security group references, look for `WebTaskSecurityGroup` and
+`WorkerTaskSecurityGroup` in the app stack as the first deploy starts.
+Keep PostgreSQL closed to the public internet.
+
+The migration hook runs on your machine. If it runs outside the VPC,
+use a private connection such as [Session Manager port forwarding](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html).
+Point `MIGRATION_DATABASE_URL` at the forwarded port and keep the tunnel
+open through both deploys. The web service and worker still need a
+private address in `DATABASE_URL`. Give the runtime role access to the
+tables and sequences created by the migration role, including new ones.
+
 ## Deploy twice
 
 Set `MIGRATION_DATABASE_URL` privately on the deploying machine. Use a
@@ -81,11 +98,17 @@ updates and does nothing unless you set `RUN_MIGRATIONS=1`.
     jetforce ps --service worker
 
 Set `APP_URL` to the printed HTTPS origin and supply `DEMO_TOKEN` privately
-in the checker environment. Run the check once and save the run ID.
+in the checker environment. Save the run ID printed by `bin/check-run`
+and substitute it for `1` in the delivery check.
 
     bin/check-run
-    jetforce logs --service web --since 10m
-    jetforce logs --service worker --since 10m
+    bin/check-delivery direct 1 one
+    jetforce logs --service web --since 1h --filter-pattern '"Completed 202"'
+    jetforce logs --service worker --since 1h --filter-pattern '"Performed ProcessDemoRunJob"'
+
+Repeat the filtered log checks after the second deploy. Jetforce shows the
+latest 100 matches. Filtering first keeps frequent health checks from
+pushing the first request out of the results.
 
 For a second release, add an optional column in a new Rails migration.
 Keep the previous version compatible while both versions serve traffic.
@@ -99,14 +122,17 @@ end
 ```
 
 Save it under db/migrate with a new timestamp and the suffix
-`_add_note_to_demo_runs.rb`. Repeat the opt-in deploy and run
-`bin/check-run` with the same URL. Look for both processed IDs in
-`demo_runs`.
+`_add_note_to_demo_runs.rb`. Change `one` to `two` in
+app/controllers/assets_controller.rb. Repeat the opt-in deploy and run
+`bin/check-run` with the same URL. Run `bin/check-delivery direct 1 two`
+with each run ID. Confirm both processed rows and the new column in
+`demo_runs` before deleting the environment.
 
 ## Check delivery before and after CloudFront
 
-Use a processed run ID from `bin/check-run` and the same HTTPS origin and
-demo token. This check reads an existing run. It never submits a new job.
+This optional example starts with version `one`. Substitute the version
+you deployed and a processed run ID from `bin/check-run`. Use the same
+HTTPS origin and demo token. The check only reads existing jobs.
 
     bin/check-delivery direct 1 one
 
@@ -145,8 +171,10 @@ check after DNS settles.
 
 ## Remove the services
 
-Confirm the target is your disposable environment. Deleting it removes
-the app services. Check that the database still holds the processed rows.
+Confirm the target is your disposable environment. Remove any external
+database ingress rules that reference this stack’s task security groups
+before deletion so CloudFormation can release them. After deleting the
+services, check that the database still holds both processed rows.
 
     jetforce info
     jetforce delete
