@@ -1,5 +1,5 @@
 network:
   vpc_name: shared-dev
-  subnet_names:
+  load_balancer_subnet_names:
     - public-us-west-2a
     - public-us-west-2b

@@ -12,18 +12,23 @@ the image with Buildpacks. [ECS quickstart](https://dev.jetforce.run/docs/ecs)
 ## Deploy to ECS
 
 Install Jetforce, start Docker, and choose a development AWS profile and region.
-The default VPC works out of the box. To use an existing custom network,
-copy the example configuration from this directory.
+If your region has a default VPC with public subnets in two Availability
+Zones, skip the network setup. For an existing custom VPC, copy the example
+from this directory.
 
     cp jetforce/dev.yml.example jetforce/dev.yml
 
-Edit `jetforce/dev.yml` to select an existing VPC and public subnets in at
-least two Availability Zones. Replace the sample names with your AWS `Name`
-tags. To use HTTPS, set `services.web.domain` to a hostname in an existing public
-Route 53 hosted zone in the same AWS account.
+Set `network.vpc_name` and `network.load_balancer_subnet_names` in
+`jetforce/dev.yml` to the AWS `Name` tags for your VPC and public subnets in
+at least two Availability Zones. To use HTTPS, set `services.web.domain` to
+a hostname in an existing public Route 53 hosted zone in the same AWS account.
+
+Render the template locally to check the configuration. Then check your AWS
+target before deploying.
 
     export AWS_PROFILE=dev
     export AWS_REGION=us-west-2
+    jetforce template:render
     jetforce info
     jetforce deploy
 
