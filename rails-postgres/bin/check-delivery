@@ -1,0 +1,47 @@
+#!/usr/bin/env ruby
+require_relative "support/demo_http"
+require "securerandom"
+
+mode, run, version = ARGV
+abort "Usage: bin/check-delivery direct|cloudfront RUN_ID VERSION" unless ARGV.length == 3 &&
+  %w[direct cloudfront].include?(mode) && run.match?(/\A[1-9]\d*\z/) && !version.empty?
+
+def verify_delivery(response, edge, public_asset: false)
+  cache = response["X-Cache"].to_s
+  if edge
+    abort "Expected a CloudFront response" unless cache.end_with?(" from cloudfront")
+    abort "Private request was cached" if !public_asset && cache.match?(/hit/i)
+  elsif !cache.empty? || response["X-Amz-Cf-Id"]
+    abort "Expected direct HTTPS"
+  end
+end
+
+http = DemoHttp.new
+edge = mode == "cloudfront"
+origins = 2.times.map do |index|
+  path = "/assets/version.json?probe=#{SecureRandom.hex(8)}"
+  request = Net::HTTP::Get.new(path)
+  request["Cookie"] = "demo_probe=#{SecureRandom.hex(8)}"
+  data = http.check(request, 200, token: nil) do |response|
+    verify_delivery(response, edge, public_asset: true)
+    abort "Expected a cache hit on the second request" if edge && index == 1 && response["X-Cache"] != "Hit from cloudfront"
+    abort "Unexpected public cookie" if response["Set-Cookie"]
+    abort "Missing public cache headers" unless response["Cache-Control"].to_s.include?("s-maxage=600")
+  end
+  abort "Unexpected public version. Check the release and invalidation." unless data["version"] == version
+  data.fetch("origin_request").tap { |id| abort "Missing origin request ID" unless id.is_a?(String) && !id.empty? }
+end
+abort "Unexpected origin request count" unless origins.uniq.size == (edge ? 1 : 2)
+
+# Repeat exactly the same private URL with different and missing credentials.
+valid = ENV.fetch("DEMO_TOKEN")
+[[valid, 200], [SecureRandom.hex, 401], [nil, 401], [valid, 200]].each do |token, expected|
+  request = Net::HTTP::Get.new("/runs/#{run}")
+  request["Cookie"] = "demo_probe=#{SecureRandom.hex(8)}"
+  result = http.check(request, expected, token:) do |response|
+    verify_delivery(response, edge)
+    abort "Private response needs no-store" unless response["Cache-Control"].to_s.include?("no-store")
+  end
+  abort "Expected the processed job" if expected == 200 && (result["id"].to_s != run || result["status"] != "processed")
+end
+puts "Verified #{mode} delivery of #{version} and authorized access to processed run #{run}."

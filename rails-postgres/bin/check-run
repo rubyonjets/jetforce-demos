@@ -1,31 +1,13 @@
 #!/usr/bin/env ruby
-require "json"
-require "net/http"
+require_relative "support/demo_http"
 
-origin = URI(ENV.fetch("APP_URL"))
-abort "Set APP_URL to the demo HTTPS origin" unless origin.is_a?(URI::HTTPS) &&
-  origin.host && ["", "/"].include?(origin.path) && !origin.userinfo && !origin.query && !origin.fragment
-token = ENV.fetch("DEMO_TOKEN")
-abort "Set DEMO_TOKEN for the demo" if token.empty?
-
-http = Net::HTTP.new(origin.host, origin.port, nil)
-http.use_ssl = true
-http.open_timeout = http.read_timeout = 5
-http.max_retries = 0
-
-def check(http, request, token, expected)
-  request["Authorization"] = "Bearer #{token}"
-  response = http.request(request)
-  abort "#{request.path} returned HTTP #{response.code}" unless response.code.to_i == expected
-  JSON.parse(response.body)
-end
-
-run = check(http, Net::HTTP::Post.new("/runs"), token, 202)
+http = DemoHttp.new
+run = http.check(Net::HTTP::Post.new("/runs"), 202)
 id = Integer(run.fetch("id"))
 puts "Queued run #{id}"
 deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 60
 loop do
-  status = check(http, Net::HTTP::Get.new("/runs/#{id}"), token, 200)
+  status = http.check(Net::HTTP::Get.new("/runs/#{id}"), 200)
   if status.fetch("status") == "processed"
     puts "Worker finished run #{id} at #{status.fetch("processed_at")}"
     break

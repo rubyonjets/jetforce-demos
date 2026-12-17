@@ -23,6 +23,7 @@ class DemoRunsController < ActionController::API
   private
 
   def require_demo_token
+    response.headers["Cache-Control"] = "private, no-store"
     token = ENV["DEMO_TOKEN"]
     return if token.present? && ActiveSupport::SecurityUtils.secure_compare(request.authorization.to_s, "Bearer #{token}")
 

@@ -57,6 +57,8 @@ def exercise(env)
   previous = nil
   2.times do |index|
     if index == 1
+      asset = "app/controllers/assets_controller.rb"
+      File.write(asset, File.read(asset).sub('version: "one"', 'version: "two"'))
       File.write("db/migrate/20261218000000_add_note.rb", <<~SRC)
         class AddNote < ActiveRecord::Migration[8.1]
           def change
@@ -99,8 +101,10 @@ def exercise(env)
           previous = request(env, path, 200)
           previous["status"] == "processed" && previous["processed_at"]
         end
+        checker = env.merge("APP_URL" => "https://127.0.0.1:#{@port}", "SSL_CERT_FILE" => File.expand_path("local.crt"))
+        system(checker, "bin/check-delivery", "direct", run.fetch("id").to_s, %w[one two][index],
+          unsetenv_others: true, exception: true)
         if index == 1
-          checker = env.merge("APP_URL" => "https://127.0.0.1:#{@port}", "SSL_CERT_FILE" => File.expand_path("local.crt"))
           system(checker, "bin/check-run", unsetenv_others: true, exception: true)
         end
       end

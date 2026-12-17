@@ -90,6 +90,46 @@ Save it under db/migrate with a new timestamp and the suffix
 `bin/check-run` with the same URL. Look for both processed IDs in
 `demo_runs`.
 
+## Check delivery before and after CloudFront
+
+Use a processed run ID from `bin/check-run` and the same HTTPS origin and
+demo token. This check reads an existing run. It never submits a new job.
+
+    bin/check-delivery direct 1 one
+
+When testing CloudFront, add the following settings alongside `domain`
+under `services.web`. Replace the sample ARN with the certificate for
+your development hostname.
+
+```yaml
+cloudfront:
+  enabled: true
+  certificate_arn: arn:aws:acm:us-east-1:123456789012:certificate/01234567-89ab-cdef-0123-456789abcdef
+  cache_paths: [/assets/version.json]
+```
+
+After deploying, wait for the hostname to point to CloudFront.
+
+    bin/check-delivery cloudfront 1 one
+
+The public version includes a fresh ID on every origin request. The
+second GET must be a cache hit with the same ID even when the probe
+cookie and query change. The same private run must return 200 with the
+demo token, 401 with a wrong or missing token, then 200 again. Private
+responses must carry `no-store`.
+
+Change the public version from `one` to `two` in
+app/controllers/assets_controller.rb. Deploy the changed app and refresh
+`/assets/version.json` with a CloudFront invalidation or wait for the
+ten-minute expiry. Check the new version.
+
+    bin/check-delivery cloudfront 1 two
+
+Then remove the CloudFront settings, redeploy and repeat the direct
+check after DNS settles.
+
+    bin/check-delivery direct 1 two
+
 ## Remove the services
 
 Confirm the target is your disposable environment. Deleting it removes
