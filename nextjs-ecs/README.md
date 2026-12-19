@@ -23,12 +23,10 @@ Set `network.vpc_name` and `network.load_balancer_subnet_names` in
 at least two Availability Zones. To use HTTPS, set `services.web.domain` to
 a hostname in an existing public Route 53 hosted zone in the same AWS account.
 
-Render the template locally to check the configuration. Then check your AWS
-target before deploying.
+Check your AWS target before deploying.
 
     export AWS_PROFILE=dev
     export AWS_REGION=us-west-2
-    jetforce template:render
     jetforce info
     jetforce deploy
 

@@ -57,7 +57,6 @@ to choose a custom VPC or private task subnets.
 
     export JETFORCE_ENV=dev
     aws sts get-caller-identity
-    jetforce template:render
     jetforce info
 
 Supply the three private values referenced by jetforce/env/base.ssm in
