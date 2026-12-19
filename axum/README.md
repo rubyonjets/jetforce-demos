@@ -1,7 +1,7 @@
 # Deploy Axum to AWS Fargate
 
 <a href="https://jetforce.run/">
-  <img src="https://jetforce.run/brand/deploy-with-jetforce.png"
+  <img src="https://img.boltops.com/tools/jetforce/brand/deploy-with-jetforce.png"
        alt="Deploy with Jetforce" width="164" height="48">
 </a>
 

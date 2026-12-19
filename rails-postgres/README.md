@@ -1,5 +1,10 @@
 # Rails, PostgreSQL and a worker on Fargate
 
+<a href="https://jetforce.run/">
+  <img src="https://img.boltops.com/tools/jetforce/brand/deploy-with-jetforce.png"
+       alt="Deploy with Jetforce" width="164" height="48">
+</a>
+
 Queue a job through an HTTPS endpoint and watch a separate ECS service
 process it. Puma and Solid Queue use the same release image. The queue
 tables live alongside the demo rows in a dedicated PostgreSQL database.
