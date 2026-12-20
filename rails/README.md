@@ -5,6 +5,9 @@
        alt="Deploy with Jetforce" width="164" height="48">
 </a>
 
+The Procfile starts Rails with `RAILS_ENV=production` and `RACK_ENV=production`.
+Use `JETFORCE_ENV=dev` or `JETFORCE_ENV=prod` to choose the deployment.
+
 Start Docker, select your development AWS profile and region, and
 [install Jetforce](https://jetforce.run/docs#install).
 
