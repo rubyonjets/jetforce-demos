@@ -1,0 +1,12 @@
+{
+  "name": "hono-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app.ts"
+  },
+  "dependencies": {
+    "hono": "5.0.4",
+    "@hono/node-server": "2.1.13"
+  }
+}

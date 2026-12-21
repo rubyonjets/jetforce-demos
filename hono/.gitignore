@@ -1,0 +1,9 @@
+/node_modules/
+/.nuxt/
+/.output/
+/.svelte-kit/
+/build/
+/dist/
+/.jetforce/
+/jetforce/env/
+.env

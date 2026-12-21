@@ -1,0 +1,3 @@
+name: slim-demo
+build:
+  method: dockerfile

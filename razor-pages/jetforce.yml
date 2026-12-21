@@ -1,0 +1,3 @@
+name: razor-pages-demo
+build:
+  method: dockerfile

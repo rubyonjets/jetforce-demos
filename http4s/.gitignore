@@ -1,0 +1,4 @@
+/target/
+/.jetforce/
+/jetforce/env/
+.env

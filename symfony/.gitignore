@@ -1,0 +1,4 @@
+/vendor/
+/.jetforce/
+/jetforce/env/
+.env

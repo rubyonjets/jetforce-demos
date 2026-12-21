@@ -1,0 +1,16 @@
+{
+  "name": "sveltekit-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node build",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "svelte": "5.63.0",
+    "@sveltejs/kit": "3.5.3",
+    "@sveltejs/adapter-node": "6.0.7",
+    "vite": "8.4.5",
+    "@sveltejs/vite-plugin-svelte": "7.3.3"
+  }
+}

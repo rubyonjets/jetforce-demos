@@ -1,0 +1,3 @@
+name: nestjs-demo
+build:
+  method: dockerfile

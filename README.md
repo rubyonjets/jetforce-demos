@@ -23,5 +23,17 @@ Open a demo directory and follow its README before running `jetforce deploy`.
 | Gin | [gin](gin/) |
 | Axum | [axum](axum/) |
 | Spring Boot | [spring-boot](spring-boot/) |
+| Flask | [flask](flask/) |
+| Nuxt | [nuxt](nuxt/) |
+| SvelteKit | [sveltekit](sveltekit/) |
+| NestJS | [nestjs](nestjs/) |
+| Hono | [hono](hono/) |
+| Phoenix | [phoenix](phoenix/) |
+| Symfony | [symfony](symfony/) |
+| Slim | [slim](slim/) |
+| Javalin | [javalin](javalin/) |
+| Razor Pages | [razor-pages](razor-pages/) |
+| http4s | [http4s](http4s/) |
+| Actix Web | [actix-web](actix-web/) |
 
 [Deploy guides and downloads](https://jetforce.run/deploy/)

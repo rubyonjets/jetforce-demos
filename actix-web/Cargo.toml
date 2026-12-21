@@ -1,0 +1,7 @@
+[package]
+name = "actix-demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-web = { version = "4.24.2", default-features = false, features = ["macros"] }
